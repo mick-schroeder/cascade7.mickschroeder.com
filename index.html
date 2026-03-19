@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CASCADE7 | Game Boy Advance Puzzle Game</title>
+    <meta
+      name="description"
+      content="CASCADE7 is a free and open-source Game Boy Advance puzzle game inspired by Drop7, with seven-column strategy, cascading clears, and high-score play."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <p class="brand">Free and open-source Game Boy Advance puzzle game.</p>
+        <nav class="topnav" aria-label="Primary">
+          <a href="#how-to-play">How to Play</a>
+          <a href="#gameplay">Gameplay</a>
+          <a href="#modes">Modes</a>
+          <a href="#download">Open Source</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">FREE + OPEN-SOURCE GBA PUZZLE GAME</p>
+            <img
+              class="hero-logo"
+              src="CASCADE7-BADGE.png"
+              alt="CASCADE7 download badge"
+            />
+            <p class="hero-text">
+              CASCADE7 is a free and open-source Game Boy Advance puzzle game
+              inspired by Drop7. Yes, a new Game Boy Advance game 25 years later.
+              Drop discs into seven columns, clear numbered
+              discs by matching row or column counts, crack blanks, and push for
+              longer cascades and higher scores.
+            </p>
+            <div class="cta-row">
+              <a
+                class="button button-primary"
+                href="https://github.com/mick-schroeder/gba-cascade7/releases"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download ROM
+              </a>
+              <a class="button button-secondary" href="#how-to-play">
+                How to Play
+              </a>
+            </div>
+            <ul class="hero-stats" aria-label="Highlights">
+              <li>
+                <span class="stat-label">Price</span>
+                <strong>Free download</strong>
+              </li>
+              <li>
+                <span class="stat-label">License</span>
+                <strong>MIT licensed</strong>
+              </li>
+              <li>
+                <span class="stat-label">Platform</span>
+                <strong>Game Boy Advance</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="gba-frame">
+            <div class="power-led"></div>
+            <div class="screen-bezel">
+              <div class="screen-header">
+                <span>CASCADE7</span>
+                <span></span>
+              </div>
+              <img
+                class="screen-image"
+                src="CASCADE7-SCREENSHOT.png"
+                alt="CASCADE7 gameplay screenshot"
+              />
+              <div class="screen-footer">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="console-copy">
+              <span>GAME BOY ADVANCE</span>
+              <span>MICK SCHROEDER</span>
+            </div>
+            <div class="controls-row">
+              <div class="dpad" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="face-buttons" aria-hidden="true">
+                <span class="button-a">A</span>
+                <span class="button-b">B</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="marquee">
+          <div class="marquee-track">
+            <span>DROP</span>
+            <span>MATCH</span>
+            <span>CRACK</span>
+            <span>CASCADE</span>
+            <span>SURVIVE</span>
+            <span>HIGH SCORE</span>
+            <span aria-hidden="true">DROP</span>
+            <span aria-hidden="true">MATCH</span>
+            <span aria-hidden="true">CRACK</span>
+            <span aria-hidden="true">CASCADE</span>
+            <span aria-hidden="true">SURVIVE</span>
+            <span aria-hidden="true">HIGH SCORE</span>
+          </div>
+        </section>
+
+        <section class="howto-section" id="how-to-play">
+          <div class="howto-copy">
+            <p class="section-tag">HOW TO PLAY</p>
+            <h2>Drop one disc at a time and survive as long as you can.</h2>
+            <p>
+              Each turn, place a disc into one of seven columns. Numbered discs
+              clear when their value matches the same number of discs in their
+              row or column. Adjacent clears damage blank discs, and after a set
+              number of drops a new row rises from the bottom.
+            </p>
+          </div>
+          <div class="howto-steps">
+            <article class="howto-card">
+              <h3>1. Place discs</h3>
+              <p>
+                Use Left and Right d-pad to move the cursor, then press A to drop the
+                next disc into a column.
+              </p>
+            </article>
+            <article class="howto-card">
+              <h3>2. Match counts</h3>
+              <p>
+                A numbered disc clears when its number matches the total discs
+                in its row or its column.
+              </p>
+            </article>
+            <article class="howto-card">
+              <h3>3. Crack blanks</h3>
+              <p>
+                Blank discs get damaged by adjacent clears. The first hit cracks
+                them and the second hit reveals a number.
+              </p>
+            </article>
+            <article class="howto-card">
+              <h3>4. Build cascades</h3>
+              <p>
+                New clears can trigger more clears. Cascade them together to score
+                bigger and keep the board under control.
+              </p>
+            </article>
+            <article class="howto-card">
+              <h3>5. Watch the level</h3>
+              <p>
+                After enough drops, a new row rises from the bottom. If a column
+                reaches the top, the run is over.
+              </p>
+            </article>
+            <article class="howto-card bonus">
+              <h3>6. Chase the High Score</h3>
+              <p>
+                Cascades score huge bonus points. Clear the entire board to earn the 70,000 point bonus and keep
+                pushing for a new high score.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="feature-grid" id="gameplay">
+          <article class="card card-story">
+            <p class="section-tag">WHAT IT IS</p>
+            <h2>A seven-column puzzle game built for Game Boy Advance.</h2>
+            <p>
+              CASCADE7 is an open-source puzzle game for Game Boy Advance. There
+              is no time limit. The goal is to survive as long as possible by
+              creating clears, triggering cascades, and managing the board as it
+              fills from the bottom.
+            </p>
+          </article>
+
+          <article class="card card-rules">
+            <p class="section-tag">CORE RULES</p>
+            <ul class="rules-list">
+              <li>Numbered discs clear when their value matches the count in their row or column.</li>
+              <li>Blank discs crack on one adjacent hit and reveal on the next.</li>
+              <li>After enough turns, a new row rises from the bottom.</li>
+              <li>Full-board clears pay out a 70,000 point bonus.</li>
+            </ul>
+          </article>
+
+          <article class="card card-controls">
+            <p class="section-tag">CONTROLS</p>
+            <dl class="controls-list">
+              <div>
+                <dt>Left / Right</dt>
+                <dd>Move the drop cursor</dd>
+              </div>
+              <div>
+                <dt>A</dt>
+                <dd>Drop the next disc</dd>
+              </div>
+              <div>
+                <dt>L / R</dt>
+                <dd>Snap to board edges</dd>
+              </div>
+              <div>
+                <dt>Start / Select</dt>
+                <dd>Pause, help, about, new game</dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="modes-section" id="modes">
+          <div class="modes-copy">
+            <p class="section-tag">GAME MODES</p>
+            <h2>Two ways to play.</h2>
+            <p>
+              Standard follows the full ruleset. Fast shortens the level cycle
+              and removes blank discs from the drop queue.
+            </p>
+          </div>
+
+          <div class="mode-cards">
+            <article class="mode-card">
+              <h3>Standard</h3>
+              <p>
+                A standard mix of numbered and blank discs with increasing level
+                frequency and more room for setup play.
+              </p>
+            </article>
+            <article class="mode-card alt">
+              <h3>Fast</h3>
+              <p>
+                Five drops per level and no blank discs to drop. Faster rounds,
+                quicker board pressure.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="download-panel" id="download">
+          <div class="download-copy">
+            <p class="section-tag">OPEN SOURCE</p>
+            <h2>Download the ROM, browse the source, and follow the project on GitHub.</h2>
+            <p>
+              CASCADE7 is free, open source, and available on GitHub. Grab the
+              ROM from Releases, browse the repository, and track development in
+              the open.
+            </p>
+            <p class="legal-copy">
+              © 2026 Mick Schroeder, LLC. “CASCADE7,” the game logo, and related
+              marks are trademarks of Mick Schroeder, LLC.
+            </p>
+          </div>
+          <div class="download-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/mick-schroeder/gba-cascade7/releases"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub Releases
+            </a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/mick-schroeder/gba-cascade7"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub Repository
+            </a>
+            <img
+              class="download-badge"
+              src="CASCADE7-LOGO.png"
+              alt="CASCADE7 logo"
+            />
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>CASCADE7 is a free and open-source Game Boy Advance puzzle game by Mick Schroeder.</p>
+        <p>Copyright © 2026 Mick Schroeder, LLC. CASCADE7 and its logo are trademarks of Mick Schroeder, LLC.</p>
+      </footer>
+    </div>
+  </body>
+</html>

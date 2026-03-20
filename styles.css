@@ -59,20 +59,19 @@ body::before {
 .howto-section,
 .feature-grid,
 .modes-section,
+.where-section,
 .download-panel {
   position: relative;
   z-index: 1;
 }
 
 .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
+  display: grid;
+  gap: 16px;
   margin-bottom: 32px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  padding: 16px 18px;
+  border: 1px solid rgba(200, 217, 255, 0.18);
+  border-radius: 28px;
   background: rgba(10, 14, 31, 0.6);
   backdrop-filter: blur(12px);
 }
@@ -89,26 +88,44 @@ body::before {
 }
 
 .brand {
-  margin: 0;
-  font-size: 0.65rem;
-  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: min(260px, 100%);
+  height: auto;
 }
 
 .topnav {
   display: flex;
-  gap: 18px;
+  justify-content: flex-start;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .topnav a {
-  font-size: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.56rem;
   color: var(--text);
   text-decoration: none;
+  line-height: 1.4;
 }
 
 .topnav a:hover,
 .topnav a:focus-visible {
   color: var(--cyan);
+  border-color: rgba(142, 231, 255, 0.34);
+  background: rgba(142, 231, 255, 0.08);
 }
 
 .hero {
@@ -183,6 +200,21 @@ body::before {
   color: var(--text);
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.16);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--cyan);
+  text-decoration: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.58rem;
+  line-height: 1.8;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--lime);
 }
 
 .hero-stats {
@@ -534,6 +566,59 @@ body::before {
     var(--panel);
 }
 
+.where-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.where-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  line-height: 1.02;
+}
+
+.where-copy p:last-child {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.where-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.where-card {
+  min-height: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.where-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.where-card p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.where-card.alt {
+  background:
+    linear-gradient(180deg, rgba(214, 255, 101, 0.14), rgba(214, 255, 101, 0.04)),
+    var(--panel);
+}
+
 .download-panel {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
@@ -607,6 +692,7 @@ body::before {
   .howto-section,
   .feature-grid,
   .modes-section,
+  .where-section,
   .download-panel,
   .site-footer {
     grid-template-columns: 1fr;
@@ -638,8 +724,13 @@ body::before {
     padding: 16px;
   }
 
+  .brand img {
+    width: min(220px, 100%);
+  }
+
   .topnav {
-    gap: 12px;
+    justify-content: flex-start;
+    gap: 10px;
   }
 
   .hero {
@@ -648,7 +739,8 @@ body::before {
 
   .hero-stats,
   .howto-steps,
-  .mode-cards {
+  .mode-cards,
+  .where-cards {
     grid-template-columns: 1fr;
   }
 

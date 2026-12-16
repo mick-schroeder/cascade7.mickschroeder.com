@@ -1,0 +1,20 @@
+---
+import { SiteTitle } from "@/components/site/site-title"
+import { buttonVariants } from "@/components/ui/button"
+import Layout from "@/layouts/main.astro"
+---
+
+<Layout title="Not found" description="There’s no page here." noindex>
+  <SiteTitle
+    owner={null}
+    title="Not found"
+    description="There’s no page here."
+  />
+  <a
+    href="/"
+    data-slot="button"
+    class={buttonVariants({ size: "lg", className: "mt-8" })}
+  >
+    Go to the home page
+  </a>
+</Layout>

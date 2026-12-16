@@ -1,0 +1,183 @@
+---
+import "@/styles/global.css"
+import { Font } from "astro:assets"
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n"
+import { LanguageMenu } from "@/components/language-menu"
+import { OWNER } from "@/components/site/network"
+import { SiteBar } from "@/components/site/site-bar"
+import { SiteFooter } from "@/components/site/site-footer"
+import { siteConfig } from "@/config/site"
+import { defaultLanguage, getStrings, languages } from "@/i18n/strings"
+
+interface Props {
+  /** The page's name; the home page has none. */
+  title?: string
+  description?: string
+  /** Structured data (schema.org) for this page. */
+  jsonLd?: Record<string, unknown>
+  /** Not a real page (404): keep it out of search, with no translations. */
+  noindex?: boolean
+}
+
+const { title, description, jsonLd, noindex = false } = Astro.props
+const { lang, t } = getStrings(Astro.currentLocale)
+const home = getRelativeLocaleUrl(lang)
+const links = [
+  { name: t.about, href: `${home}#about` },
+  { name: t.help, href: getRelativeLocaleUrl(lang, "help") },
+]
+// The privacy policy and terms for every site, in the page's language
+const shared = lang === "ga" ? `${OWNER.url}ga/` : OWNER.url
+const fullTitle = title
+  ? `${title} — ${siteConfig.title}`
+  : `${siteConfig.title} — ${t.tagline}`
+const summary = description ?? t.description
+const canonical = new URL(Astro.url.pathname, Astro.site)
+// The path without its language: /ga/ is /
+const path = Astro.url.pathname.replace(/^\/ga(?=\/)/, "")
+---
+
+<!doctype html>
+<html lang={lang} class="dark scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={summary} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-inter-tight" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    {noindex ? (
+      <meta name="robots" content="noindex,follow" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {languages.map((lng) => (
+          <link
+            rel="alternate"
+            hreflang={lng}
+            href={getAbsoluteLocaleUrl(lng, path)}
+          />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={getAbsoluteLocaleUrl(defaultLanguage, path)}
+        />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og-card.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "ga" ? "ga_IE" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={siteConfig.twitter} />
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          ...jsonLd,
+        })}
+      />
+    )}
+  </head>
+
+  <body class="flex min-h-dvh flex-col antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+    >
+      {t.skip}
+    </a>
+
+    <SiteBar current={Astro.site?.origin} home={home} label={t.network} />
+
+    <header class="flex min-h-13 items-center gap-4 px-4 py-1.5 sm:px-6">
+      {title && (
+        <a href={home} class="font-heading text-lg font-bold tracking-tight">
+          {siteConfig.title}
+        </a>
+      )}
+      <nav aria-label={t.navigation} class="ml-auto whitespace-nowrap">
+        <ul class="flex gap-4 text-sm text-muted-foreground">
+          {links.map(({ name, href }) => (
+            <li>
+              <a
+                href={href}
+                class="hover:text-foreground aria-[current=page]:text-foreground"
+                aria-current={Astro.url.pathname === href ? "page" : undefined}
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {!noindex && (
+        <LanguageMenu
+          client:load
+          current={lang}
+          label={t.language}
+          links={languages.map((lng) => ({
+            lang: lng,
+            href: getRelativeLocaleUrl(lng, path),
+          }))}
+        />
+      )}
+    </header>
+
+    <main id="main-content" class="flex-1 px-4 sm:px-6">
+      <slot />
+    </main>
+
+    <div class="px-4 sm:px-6">
+      <SiteFooter
+        current={Astro.site?.origin}
+        home={home}
+        privacy={`${shared}privacy-policy/`}
+        terms={`${shared}terms/`}
+        code={siteConfig.siteCodeUrl}
+        labels={{
+          network: t.network,
+          privacy: t.privacy,
+          terms: t.terms,
+          code: t.siteCode,
+        }}
+        className="mt-16"
+      >
+        <p>
+          {t.code}:{" "}
+          <a
+            href="https://opensource.org/licenses/MIT"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-foreground"
+          >
+            MIT
+          </a>{" "}
+          • {t.content}:{" "}
+          <a
+            href="https://creativecommons.org/licenses/by-nc/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-foreground"
+          >
+            CC BY-NC 4.0
+          </a>
+        </p>
+      </SiteFooter>
+    </div>
+  </body>
+</html>

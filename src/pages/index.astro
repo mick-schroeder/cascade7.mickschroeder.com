@@ -1,0 +1,107 @@
+---
+import { Picture } from "astro:assets"
+import appStore from "@/assets/app-store.svg"
+import icon from "@/assets/icon.png"
+import macAppStore from "@/assets/mac-app-store.svg"
+import { OWNER } from "@/components/site/network"
+import { SiteTitle } from "@/components/site/site-title"
+import { siteConfig } from "@/config/site"
+import { getStrings } from "@/i18n/strings"
+import Layout from "@/layouts/main.astro"
+
+const { t } = getStrings(Astro.currentLocale)
+// Until the game is out, the badges give way to "coming soon"
+const stores = [
+  { href: siteConfig.appStoreUrl, badge: appStore, alt: t.appStore },
+  { href: siteConfig.macAppStoreUrl, badge: macAppStore, alt: t.macAppStore },
+].filter((store): store is typeof store & { href: string } => !!store.href)
+const owner = {
+  "@type": "Organization",
+  "@id": `${OWNER.url}#organization`,
+  name: OWNER.name,
+  url: OWNER.url,
+}
+const jsonLd = {
+  "@graph": [
+    // The site's name in search results
+    {
+      "@type": "WebSite",
+      name: siteConfig.title,
+      url: Astro.site,
+      publisher: owner,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: siteConfig.title,
+      description: t.description,
+      url: Astro.site,
+      applicationCategory: "GameApplication",
+      operatingSystem: "iOS, iPadOS, macOS",
+      author: owner,
+      ...(siteConfig.appStoreUrl && {
+        sameAs: [siteConfig.appStoreUrl],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      }),
+    },
+  ],
+}
+const heading =
+  "font-heading text-5xl font-extrabold tracking-[-0.05em] sm:text-6xl"
+---
+
+<Layout jsonLd={jsonLd}>
+  <section class="pb-6">
+    <SiteTitle
+      owner={t.owner}
+      title={siteConfig.title}
+      description={t.description}
+    />
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <Picture
+        src={icon}
+        alt=""
+        width={48}
+        densities={[1, 2]}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        class="size-12"
+        loading="eager"
+      />
+      {stores.map(({ href, badge, alt }) => (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          <img
+            src={badge.src}
+            width={badge.width}
+            height={badge.height}
+            alt={alt}
+            class="h-12 w-auto"
+          />
+        </a>
+      ))}
+      {stores.length === 0 && (
+        <p class="text-lg text-muted-foreground">{t.comingSoon}</p>
+      )}
+    </div>
+  </section>
+
+  {[
+    { id: "how-to-play", name: t.howToPlay, items: t.steps },
+    { id: "about", name: t.about, items: t.features },
+  ].map(({ id, name, items }) => (
+    <section aria-labelledby={id} class="pt-20">
+      <h2 id={id} class={heading}>
+        {name}
+      </h2>
+      <ul class="mt-8 grid max-w-6xl gap-8 md:grid-cols-3">
+        {items.map(({ title, body }) => (
+          <li class="border-t pt-4">
+            <h3 class="text-xl font-bold tracking-tight sm:text-2xl">
+              {title}
+            </h3>
+            <p class="mt-2 text-muted-foreground">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>

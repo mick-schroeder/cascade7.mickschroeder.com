@@ -1,0 +1,24 @@
+---
+import { SiteEmail } from "@/components/site/site-email"
+import { SiteTitle } from "@/components/site/site-title"
+import { siteConfig } from "@/config/site"
+import { getStrings } from "@/i18n/strings"
+import Layout from "@/layouts/main.astro"
+
+const { t } = getStrings(Astro.currentLocale)
+---
+
+<Layout title={t.help} description={t.helpDescription}>
+  <SiteTitle owner={null} title={t.help} description={t.helpIntro} />
+  <SiteEmail subject={siteConfig.title} />
+  <div class="mt-12 flex max-w-3xl flex-col gap-12">
+    {t.answers.map(({ title, body }) => (
+      <section>
+        <h2 class="font-heading text-3xl font-extrabold tracking-tight">
+          {title}
+        </h2>
+        <p class="mt-4">{body}</p>
+      </section>
+    ))}
+  </div>
+</Layout>

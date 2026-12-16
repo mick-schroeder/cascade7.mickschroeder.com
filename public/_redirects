@@ -1,0 +1,5 @@
+# The App Store listing will link to /privacy-policy/: send it to the shared policy
+/privacy-policy https://www.mickschroeder.com/privacy-policy/ 301
+/privacy-policy/ https://www.mickschroeder.com/privacy-policy/ 301
+/ga/privacy-policy https://www.mickschroeder.com/ga/privacy-policy/ 301
+/ga/privacy-policy/ https://www.mickschroeder.com/ga/privacy-policy/ 301

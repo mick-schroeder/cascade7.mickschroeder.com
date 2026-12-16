@@ -1,0 +1,11 @@
+# Cascade7
+
+> A number puzzle game for iPhone, iPad and Mac. Coming soon to the App Store.
+
+Drop numbered discs into a seven-column board. A disc clears when its number matches the discs in its row or column, and clears set off cascades. Hidden discs crack open when discs next to them clear. Every level, a new row rises from the bottom; the game ends when the board fills up.
+
+## Links
+
+- [Website source code](https://github.com/mick-schroeder/cascade7.mickschroeder.com)
+- [Help](https://cascade7.mickschroeder.com/help/): common questions and contact
+- [Privacy policy](https://www.mickschroeder.com/privacy-policy/)

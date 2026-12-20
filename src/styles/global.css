@@ -18,7 +18,7 @@
   --brand-cite-foreground: #022c22;
   --brand-potato: #eab994;
   --brand-potato-foreground: #25160f;
-  --brand-cascade7: #8a80ff;
+  --brand-cascade7: #7c86ff;
   --brand-cascade7-foreground: #0b0830;
   /* This site's accent, the only colour that differs between sites */
   --primary: var(--brand-cascade7);

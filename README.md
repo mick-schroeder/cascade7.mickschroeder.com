@@ -28,7 +28,7 @@ pnpm preview
 - Site identity and App Store links: `src/config/site.ts`. The links are `null` until the game is on the App Store, and the home page says "coming soon" instead of showing the badges.
 - Interface strings (English and Irish): `src/i18n/strings.ts`. English is unprefixed; `/ga/...` serves Irish.
 - Privacy policy and terms: the shared ones on mickschroeder.com. `public/_redirects` sends `/privacy-policy/` there, for the App Store listing.
-- App icon and store badges: `src/assets/`. The icon is exported from the app's `AppIcon.icon` with Icon Composer's `ictool`; `design/og-card.svg` is the source of `public/og-card.png`.
+- App icon and store badges: `src/assets/`. The icon is exported from the app's `AppIcon.icon` with Icon Composer's `ictool`. `public/og-card.png` uses the same art as the app's Apple TV Top Shelf image.
 - Styles: `src/styles/global.css`, the same as mickschroeder.com.
 - `src/components/site/` holds the top bar and footer shared with the other Mick Schroeder sites; keep the copies in step.
 
